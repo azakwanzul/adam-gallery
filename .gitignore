@@ -1,0 +1,14 @@
+# originals stay private (may hold GPS data)
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[hH][eE][iI][cC]
+.DS_Store
+.claude/
+__pycache__/
+index-3d.html
+index-museum.html
+/*.zip
+/*.[cC][rR]2
+/*.[mM][oO][vV]
+/*.[mM][pP]4
+/*.[mM]4[vV]

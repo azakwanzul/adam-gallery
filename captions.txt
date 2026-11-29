@@ -1,0 +1,39 @@
+# filename, title, place, year   (no commas inside a title or place)
+# "Add place" is a placeholder and stays hidden on the site until you change it.
+DSC08469, Sunset ride, Add place, 2026
+DSC05851, Untitled, Add place, 2025
+DSC05855, Snow on the desert peaks, Add place, 2025
+DSC05868, Golden hour through the windshield, Add place, 2025
+DSC06304, Desert mirror, Add place, 2025
+DSC06700, The open road, Add place, 2026
+DSC07158, Moonrise over the canyon, Add place, 2026
+DSC07344, Untitled, Add place, 2026
+DSC04347, Harbor afternoon, Add place, 2025
+DSC05245, Helicopter over the hills, Add place, 2025
+DSC08204, Untitled, Add place, 2026
+DSC08287, Golden Gate at golden hour, San Francisco, 2026
+DSC08519, Lanterns in Chinatown, San Francisco, 2026
+DSC08557, Untitled, San Francisco, 2026
+IMG_9522, Brooklyn Bridge at golden hour, New York, 2024
+DSC04354, Untitled, Add place, 2025
+DSC04784, Untitled, Add place, 2025
+DSC09356, Untitled, Add place, 2026
+DSC09419, Untitled, Add place, 2026
+DSC09434, Geese at dusk, Add place, 2026
+DSC09508, Untitled, Add place, 2026
+DSC05001, Skywriting with friends, Add place, 2025
+DSC06143, Evolution on a sand dune, Add place, 2025
+DSC08842, Untitled, Add place, 2025
+DSC08865, Untitled, Add place, 2025
+DSC09005, Sunset from the hilltop, Add place, 2025
+DSC09384, Untitled, Add place, 2026
+IMG_9398, A full room, Kuala Lumpur, 2025
+IMG_9417, Dinner is served, Kuala Lumpur, 2025
+IMG_9483, The team, Kuala Lumpur, 2025
+DSC09941, Name tag first, Kuala Lumpur, 2026
+DSC00539, Applause, Kuala Lumpur, 2026
+DSC00613, All pointing, Kuala Lumpur, 2026
+DSC00666, Say cheese, Kuala Lumpur, 2026
+DSC00758, Everyone, Kuala Lumpur, 2026
+DSC01636, Jenga tower, Boston, 2026
+DSC01651, Sails on the Charles, Boston, 2026
