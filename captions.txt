@@ -32,7 +32,7 @@ DSC04347, Harbor afternoon, San Diego, 2025
 DSC04784, Oceanside Harbor, San Diego, 2025
 DSC04354, Untitled, San Diego, 2025
 DSC05028, Hollywood, Los Angeles, 2025
-DSC05001, Plane skyriting, Add place, 2025
+DSC05001, Plane skywriting, Add place, 2025
 DSC05245, Helicopter over Hollywood, Add place, 2025
 
 # --- Into the desert ---
