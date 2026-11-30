@@ -97,7 +97,7 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
  .row{flex-direction:column;gap:40px;margin-bottom:40px}
  figure{flex:none;width:100%}
  figure.tall{width:84%}
- #dots button{width:18px}
+ #dots button{width:17px}
  #room{min-width:6em}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#zimg,#shade,#loading,.print{transition:none}}
@@ -124,15 +124,16 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
 // each inner list is one row of photos (names match files in photos/)
 const MASTERPIECE='DSC08469';
 const STORY=[
- {name:'New York',date:'December 2024',title:'A bridge in New York',line:'The oldest photo here, taken on my phone.',rows:[['IMG_9522']]},
- {name:'The hill',date:'May 2025',title:'Up the hill',line:'The climb, the city below, and two people who stayed to watch the sun.',rows:[['DSC08865','DSC08842'],['DSC09005']]},
+ {name:'Winter',date:'December 2024 to January 2025',title:'A cold winter',line:'Snow in Boston, a grey sea in Maine and a bridge in New York.',rows:[['IMG_9004','IMG_9672'],['IMG_9522']]},
+ {name:'Chicago',date:'February 2025',title:'Frozen Chicago',line:'A frozen lakefront and a crowded ice rink.',rows:[['IMG_1200','DSC05857']]},
+ {name:'Edinburgh',date:'May 2025',title:'Up the hill in Edinburgh',line:'A dark spire, houses by the river, then the climb and the city below.',rows:[['DSC07719','DSC08650'],['DSC08865','DSC08842'],['DSC09005']]},
  {name:'NAMSA 2025',date:'August 2025',title:'An evening with NAMSA',line:'A summer night in Kuala Lumpur: a full room, long tables and the team at the end of it.',rows:[['IMG_9398','IMG_9417'],['IMG_9483']]},
- {name:'The coast',date:'December 2025',title:'Down by the water',line:'Boats, palm trees and a beach full of birds. Then everyone looked up.',rows:[['DSC04347','DSC04784'],['DSC04354'],['DSC05001','DSC05245']]},
- {name:'The desert',date:'December 2025 to January 2026',title:'Into the desert',line:'Long roads, orange mountains, and the last day of the year on a sand dune.',rows:[['DSC05851','DSC05868'],['DSC05855'],['DSC06143','DSC06304'],['DSC06700'],['DSC07158','DSC07344']]},
- {name:'San Francisco',date:'January 2026',title:'Then San Francisco',line:'Red bridge, red lanterns, and a quiet church in between.',rows:[['DSC08287'],['DSC08519','DSC08204'],['DSC08557']]},
- {name:'The lake',date:'March 2026',title:'By the lake',line:'Geese, a swing, a small moon, and water that barely moved.',rows:[['DSC09356','DSC09419'],['DSC09384','DSC09434'],['DSC09508']]},
+ {name:'The coast',date:'December 2025',title:'Down by the water',line:'Holiday lights, palm trees, boats and a beach full of birds. Then everyone looked up.',rows:[['DSC04080','DSC04181'],['DSC04218','DSC04303'],['DSC04347','DSC04784'],['DSC04354'],['DSC05028','DSC05001','DSC05245']]},
+ {name:'The desert',date:'December 2025 to January 2026',title:'Into the desert',line:'Long roads, orange mountains, and the last day of the year on a sand dune.',rows:[['DSC05491','DSC05548'],['DSC05851','DSC05868'],['DSC05855'],['DSC06143','DSC06304'],['DSC06700'],['DSC06784','DSC07228'],['DSC07158','DSC07344'],['DSC07530','DSC08089']]},
+ {name:'San Francisco',date:'January 2026',title:'Then San Francisco',line:'Red bridge, red lanterns, and a quiet church in between.',rows:[['DSC08287'],['DSC08519','DSC08204'],['DSC08557','DSC08541']]},
+ {name:'The lake',date:'March 2026',title:'By the lake',line:'A wall of paintings, a tall waterfall, then geese, a swing and still water.',rows:[['DSC09311','DSC09543'],['DSC09356','DSC09419'],['DSC09384','DSC09434'],['DSC09508']]},
  {name:'NAMSA 2026',date:'July 2026',title:'One summer later',line:'Roots and Routes: name tags, applause, and everyone in one frame.',rows:[['DSC09941','DSC00539'],['DSC00613','DSC00666'],['DSC00758']]},
- {name:'Boston',date:'October 2026',title:'Fall in Boston',line:'Sails on the Charles, leaves turning and evenings by the water.',rows:[['DSC01651','DSC01636']],videos:[['fall-walk','Fall walk'],['esplanade','Evening on the Esplanade']]}
+ {name:'Boston',date:'October 2026',title:'Fall in Boston',line:'Sails on the Charles, leaves turning and evenings by the water.',rows:[['DSC01651','DSC01636']],videos:[['fall-walk','Fall walk'],['esplanade','Evening on the Esplanade'],['bostonhenge','Bostonhenge']]}
 ];
 const LAST={name:'Favourite',date:'January 2026',title:'The one I keep coming back to',line:'If you only remember one, let it be this.',rows:[[MASTERPIECE]]};
 const ROOMS=STORY.map(c=>({name:c.title,ids:c.rows.flat()}));

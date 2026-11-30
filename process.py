@@ -52,6 +52,8 @@ for src in sorted(p for p in ROOT.iterdir() if p.is_file() and p.suffix.lower() 
     VID.mkdir(exist_ok=True)
     name = src.stem.lower().replace(" ", "-")
     dest = VID / f"{name}.mp4"
+    if dest.exists() and dest.stat().st_mtime > src.stat().st_mtime:
+        continue
     subprocess.run(["avconvert", "--preset", "Preset1280x720", "--source", str(src), "--output", str(dest), "--replace"], check=True, capture_output=True)
     with tempfile.TemporaryDirectory() as t:
         subprocess.run(["qlmanage", "-t", "-s", "1280", "-o", t, str(dest)], check=True, capture_output=True)

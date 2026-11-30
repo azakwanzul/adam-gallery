@@ -1,39 +1,82 @@
 # filename, title, place, year   (no commas inside a title or place)
 # "Add place" is a placeholder and stays hidden on the site until you change it.
-DSC08469, Sunset ride, Add place, 2026
-DSC05851, Untitled, Add place, 2025
-DSC05855, Snow on the desert peaks, Add place, 2025
-DSC05868, Golden hour through the windshield, Add place, 2025
-DSC06304, Desert mirror, Add place, 2025
-DSC06700, The open road, Add place, 2026
-DSC07158, Moonrise over the canyon, Add place, 2026
-DSC07344, Untitled, Add place, 2026
-DSC04347, Harbor afternoon, Add place, 2025
-DSC05245, Helicopter over the hills, Add place, 2025
-DSC08204, Untitled, Add place, 2026
-DSC08287, Golden Gate at golden hour, San Francisco, 2026
-DSC08519, Lanterns in Chinatown, San Francisco, 2026
-DSC08557, Untitled, San Francisco, 2026
+# Same order as the page. Open captions-guide.html to see which photo is which.
+
+# --- A cold winter ---
+IMG_9004, Footprints in the snow, Boston, 2024
+IMG_9672, Grey sea, Maine, 2025
 IMG_9522, Brooklyn Bridge at golden hour, New York, 2024
-DSC04354, Untitled, Add place, 2025
-DSC04784, Untitled, Add place, 2025
-DSC09356, Untitled, Add place, 2026
-DSC09419, Untitled, Add place, 2026
-DSC09434, Geese at dusk, Add place, 2026
-DSC09508, Untitled, Add place, 2026
-DSC05001, Skywriting with friends, Add place, 2025
-DSC06143, Evolution on a sand dune, Add place, 2025
-DSC08842, Untitled, Add place, 2025
-DSC08865, Untitled, Add place, 2025
-DSC09005, Sunset from the hilltop, Add place, 2025
-DSC09384, Untitled, Add place, 2026
+
+# --- Frozen Chicago ---
+IMG_1200, The ice rink, Chicago, 2025
+DSC05857, Walking on ice, Chicago, 2025
+
+# --- Up the hill in Edinburgh ---
+DSC07719, The spire, Edinburgh, 2025
+DSC08650, Dean Village, Edinburgh, 2025
+DSC08865, Arthur's Seat, Edinburgh, 2025
+DSC08842, Arthur's Seat, Edinburgh, 2025
+DSC09005, Sunset from the hilltop, Edinburgh, 2025
+
+# --- An evening with NAMSA ---
 IMG_9398, A full room, Kuala Lumpur, 2025
 IMG_9417, Dinner is served, Kuala Lumpur, 2025
 IMG_9483, The team, Kuala Lumpur, 2025
+
+# --- Down by the water ---
+DSC04080, Christmas lights, Add place, 2025
+DSC04181, After the rain, San Diego, 2025
+DSC04218, Palm street, San Diego, 2025
+DSC04303, By the sea, San Diego, 2025
+DSC04347, Harbor afternoon, San Diego, 2025
+DSC04784, Oceanside Harbor, San Diego, 2025
+DSC04354, Untitled, San Diego, 2025
+DSC05028, Hollywood, Los Angeles, 2025
+DSC05001, Plane skyriting, Add place, 2025
+DSC05245, Helicopter over Hollywood, Add place, 2025
+
+# --- Into the desert ---
+DSC05491, Into the red rocks, Add place, 2025
+DSC05548, Holding on, Add place, 2025
+DSC05851, Into the sunset, Add place, 2025
+DSC05868, Golden hour through the windshield, Add place, 2025
+DSC05855, Snow on the desert peaks, Add place, 2025
+DSC06143, Evolution on a sand dune, Add place, 2025
+DSC06304, Desert mirror, Add place, 2025
+DSC06700, The open road, Add place, 2026
+DSC06784, Grand Canyon, Add place, 2026
+DSC07228, Last light on the rim, Add place, 2026
+DSC07158, Moonrise over the canyon, Add place, 2026
+DSC07344, Thor's Hammer, Bryce Canyon, 2026
+DSC07530, Stone towers, Add place, 2026
+DSC08089, Passengers, Add place, 2026
+
+# --- Then San Francisco ---
+DSC08287, Golden Gate at golden hour, San Francisco, 2026
+DSC08519, Lanterns in Chinatown, San Francisco, 2026
+DSC08204, Church, Stanford, 2026
+DSC08557, Pier, San Francisco, 2026
+DSC08541, The local, San Francisco, 2026
+
+# --- By the lake ---
+DSC09311, Wall of paintings, Add place, 2026
+DSC09543, The waterfall, Add place, 2026
+DSC09356, Untitled, Add place, 2026
+DSC09419, Untitled, Add place, 2026
+DSC09384, Untitled, Add place, 2026
+DSC09434, Geese at dusk, Add place, 2026
+DSC09508, Untitled, Add place, 2026
+
+# --- One summer later ---
 DSC09941, Name tag first, Kuala Lumpur, 2026
 DSC00539, Applause, Kuala Lumpur, 2026
 DSC00613, All pointing, Kuala Lumpur, 2026
 DSC00666, Say cheese, Kuala Lumpur, 2026
 DSC00758, Everyone, Kuala Lumpur, 2026
-DSC01636, Jenga tower, Boston, 2026
+
+# --- Fall in Boston ---
 DSC01651, Sails on the Charles, Boston, 2026
+DSC01636, Jenga tower, Boston, 2026
+
+# --- The one I keep coming back to ---
+DSC08469, Sunset ride, Add place, 2026
