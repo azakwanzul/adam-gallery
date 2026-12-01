@@ -7,7 +7,11 @@
 <meta name="description" content="A photo story by Adam Zakwan Zulkifli.">
 <meta property="og:title" content="The Adam Zakwan Collection">
 <meta property="og:description" content="A photo story by Adam Zakwan Zulkifli.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azakwanzul.github.io/adam-gallery/">
 <meta property="og:image" content="https://azakwanzul.github.io/adam-gallery/photos/DSC08469.jpg">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="1067">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='3' width='22' height='26' fill='%23fffdf7' stroke='%232b2420' stroke-width='2'/><rect x='9' y='7' width='14' height='13' fill='%23e05a47'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -76,11 +80,18 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
 #zoom.open{display:block}
 #shade{position:absolute;inset:0;background:var(--paper);opacity:0;transition:opacity .35s}
 #zoom.in #shade{opacity:.98}
-#zimg{position:absolute;object-fit:cover;box-shadow:0 0 0 8px var(--card),0 14px 44px rgba(60,40,25,.3);transition:left .4s,top .4s,width .4s,height .4s}
+#zimg{position:absolute;object-fit:cover;opacity:1;box-shadow:0 0 0 8px var(--card),0 14px 44px rgba(60,40,25,.3);transition:left .4s,top .4s,width .4s,height .4s}
 #zcap{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;padding:0 16px;opacity:0;transition:opacity .3s}
 #zoom.in #zcap{opacity:1}
+#zimg.swap{animation:swap .25s ease-out}
+@keyframes swap{from{opacity:.2}to{opacity:1}}
 #zcap b{display:block;font:700 32px/1.1 'Caveat',cursive}
 #zcap span{color:var(--soft)}
+.zn{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;font-size:22px}
+#zp{left:10px}#zn{right:10px}
+.zn[disabled]{opacity:.25;cursor:default}
+#zc{position:absolute;left:14px;top:calc(18px + env(safe-area-inset-top));color:var(--soft);font-size:16px}
+@media(hover:none){.zn{display:none}}
 #zx{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top));width:46px;height:46px}
 #list{position:fixed;inset:0;z-index:8;background:var(--paper);overflow:auto;display:none;padding:70px 20px 40px;overscroll-behavior:contain}
 #list.open{display:block}
@@ -102,7 +113,7 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
  #dots button{width:17px}
  #room{min-width:6em}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#zimg,#shade,#loading,.print{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#zimg,#shade,#loading,.print{transition:none}#zimg.swap{animation:none!important}}
 </style>
 </head>
 <body>
@@ -118,7 +129,7 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
 </main>
 <div id="bar" class="pill"><nav id="dots" aria-label="Chapters"></nav><div id="room" aria-live="polite">Start</div></div>
 <div id="list" role="dialog" aria-modal="true" aria-label="All photos"><button id="lx" class="pill" type="button">Close</button><div class="in" id="listIn"></div></div>
-<div id="zoom" role="dialog" aria-modal="true" aria-label="Photo"><div id="shade"></div><img id="zimg" alt=""><div id="zcap"><b id="zt"></b><span id="zs"></span></div><button id="zx" class="pill" type="button" aria-label="Close">&#10005;</button></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Photo"><div id="shade"></div><img id="zimg" alt=""><div id="zcap"><b id="zt"></b><span id="zs"></span></div><button id="zx" class="pill" type="button" aria-label="Close">&#10005;</button><button id="zp" class="pill zn" type="button" aria-label="Previous photo">&#8592;</button><button id="zn" class="pill zn" type="button" aria-label="Next photo">&#8594;</button><span id="zc"></span></div>
 <div id="loading">developing the photos...</div>
 
 <script type="module">
@@ -130,15 +141,16 @@ const STORY=[
  {name:'Chicago',date:'February 2025',title:'Frozen Chicago',line:'A frozen lakefront and a crowded ice rink.',rows:[['IMG_1200','DSC05857']]},
  {name:'Edinburgh',date:'May 2025',title:'Up the hill in Edinburgh',line:'A dark spire, houses by the river, then the climb and the city below.',rows:[['DSC07719','DSC08650'],['DSC08865','DSC08842'],['DSC09005']]},
  {name:'NAMSA 2025',date:'August 2025',title:'An evening with NAMSA',line:'A summer night in Kuala Lumpur: a full room, long tables and the team at the end of it.',rows:[['IMG_9398','IMG_9417'],['IMG_9483']]},
- {name:'The coast',date:'December 2025',title:'Down by the water',line:'Holiday lights, palm trees, boats and a beach full of birds. Then everyone looked up.',rows:[['DSC04080','DSC04181'],['DSC04218','DSC04303'],['DSC04347','DSC04784'],['DSC04354'],['DSC05028','DSC05001','DSC05245']]},
- {name:'The desert',date:'December 2025 to January 2026',title:'Into the desert',line:'Long roads, orange mountains, and the last day of the year on a sand dune.',rows:[['DSC05491','DSC05548'],['DSC05851','DSC05868'],['DSC05855'],['DSC06143','DSC06304'],['DSC06700'],['DSC06784','DSC07228'],['DSC07158','DSC07344'],['DSC07530','DSC08089']]},
- {name:'San Francisco',date:'January 2026',title:'Then San Francisco',line:'Red bridge, red lanterns, and a quiet church in between.',rows:[['DSC08287'],['DSC08519','DSC08204'],['DSC08557','DSC08541']]},
+ {name:'The coast',date:'December 2025',title:'Down by the water',line:'Palm streets, boats and a beach full of birds. Then everyone looked up.',rows:[['DSC04218','DSC04347'],['DSC04354','DSC04784'],['DSC05028','DSC05001','DSC05245']]},
+ {name:'The desert',date:'December 2025 to January 2026',title:'Into the desert',line:'Long roads, orange mountains, and the last day of the year on a sand dune.',rows:[['DSC05868','DSC05855'],['DSC06143','DSC06304'],['DSC06700'],['DSC07158','DSC07344'],['DSC07228']]},
+ {name:'San Francisco',date:'January 2026',title:'Then San Francisco',line:'Red bridge, red lanterns, and a church down the road at Stanford.',rows:[['DSC08287'],['DSC08519','DSC08204'],['DSC08557','DSC08541']]},
  {name:'The lake',date:'March 2026',title:'By the lake',line:'A wall of paintings, a tall waterfall, then geese, a swing and still water.',rows:[['DSC09311','DSC09543'],['DSC09356','DSC09419'],['DSC09384','DSC09434'],['DSC09508']]},
  {name:'NAMSA 2026',date:'July 2026',title:'One summer later',line:'Roots and Routes: name tags, applause, and everyone in one frame.',rows:[['DSC09941','DSC00539'],['DSC00613','DSC00666'],['DSC00758']]},
  {name:'Boston',date:'October 2026',title:'Fall in Boston',line:'Sails on the Charles, leaves turning and evenings by the water.',rows:[['DSC01651','DSC01636']],videos:[['fall-walk','Fall walk'],['esplanade','Evening on the Esplanade'],['bostonhenge','Bostonhenge']]}
 ];
 const LAST={name:'Favourite',date:'January 2026',title:'The one I keep coming back to',line:'If you only remember one, let it be this.',rows:[[MASTERPIECE]]};
 const ROOMS=STORY.map(c=>({name:c.title,ids:c.rows.flat()}));
+const ORDER=[...ROOMS.flatMap(r=>r.ids),MASTERPIECE];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -157,31 +169,42 @@ $('listIn').innerHTML='<h1>The Adam Zakwan Collection</h1><div>Photographs by Ad
 const lock=()=>{document.documentElement.style.overflow=($('zoom').classList.contains('open')||$('list').classList.contains('open'))?'hidden':''};
 $('listBtn').onclick=()=>{$('list').classList.add('open');lock();$('lx').focus()};
 $('lx').onclick=()=>{$('list').classList.remove('open');lock();$('listBtn').focus()};
-$('listIn').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openZoom(b.dataset.id,b.querySelector('img').getBoundingClientRect())};
+$('listIn').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openZoom(b.dataset.id,b.querySelector('img').getBoundingClientRect(),[...$('listIn').querySelectorAll('button[data-id]')].map(x=>x.dataset.id))};
 
-let zFrom=null,zId=null,zTimer=0,zFocus=null;
+let zFrom=null,zId=null,zTimer=0,zFocus=null,zList=[],zSwipe=0;
 const fit=id=>{const [w,h]=manifest[id],mx=innerWidth-(innerWidth>700?100:12),my=innerHeight-150,s=Math.min(mx/w,my/h),W=w*s,H=h*s;return{left:(innerWidth-W)/2,top:Math.max(60,(innerHeight-H)/2-24),width:W,height:H}};
 const place=r=>{for(const k of ['left','top','width','height'])$('zimg').style[k]=r[k]+'px'};
-function openZoom(id,from){
- clearTimeout(zTimer);zId=id;zFrom=from;zFocus=document.activeElement;
- const i=info(id),img=$('zimg');$('zt').textContent=i.title;$('zs').textContent=i.sub;img.alt=i.title;
+const loadZ=id=>{const i=info(id),img=$('zimg');$('zt').textContent=i.title;$('zs').textContent=i.sub;img.alt=i.title;
  img.src=thumb(id);const hi=new Image();hi.onload=()=>{if(zId===id)img.src=hi.src};hi.src=full(id);
+ const k=zList.indexOf(id);$('zc').textContent=k<0?'':`${k+1} / ${zList.length}`;$('zp').disabled=k<=0;$('zn').disabled=k<0||k>=zList.length-1;
+ [zList[k-1],zList[k+1]].forEach(n=>{if(n)new Image().src=full(n)})};
+function openZoom(id,from,list){
+ clearTimeout(zTimer);zId=id;zFrom=from;zFocus=document.activeElement;zList=list||ORDER;loadZ(id);const img=$('zimg');
  img.style.transition='none';place(from||fit(id));$('zoom').classList.add('open');lock();img.offsetWidth;img.style.transition='';
  $('zoom').classList.add('in');place(fit(id));$('zx').focus({preventScroll:true});
+}
+// step to the previous or next photo; the page scrolls behind so closing lands on it
+function stepZoom(d){
+ if(!zId)return;const k=zList.indexOf(zId)+d;if(k<0||k>=zList.length)return;const id=zList[k];zId=id;
+ const el=document.querySelector(`${$('list').classList.contains('open')?'#listIn':'#story'} button[data-id="${id}"]`);
+ if(el){el.scrollIntoView({block:'center',behavior:'instant'});zFrom=el.querySelector('img').getBoundingClientRect()}else zFrom=null;
+ const img=$('zimg');img.style.transition='none';place(fit(id));img.classList.remove('swap');img.offsetWidth;img.classList.add('swap');loadZ(id);img.offsetWidth;img.style.transition='';
 }
 function closeZoom(){
  if(!zId)return;zId=null;$('zoom').classList.remove('in');if(zFrom)place(zFrom);
  zTimer=setTimeout(()=>{$('zoom').classList.remove('open');lock();if(zFocus&&zFocus.focus)zFocus.focus({preventScroll:true})},reduce?0:380);
 }
-$('zoom').addEventListener('click',closeZoom);
-let zy=null;$('zoom').addEventListener('touchstart',e=>zy=e.touches[0].clientY,{passive:true});
-$('zoom').addEventListener('touchend',e=>{if(zy!==null&&Math.abs(e.changedTouches[0].clientY-zy)>60)closeZoom();zy=null});
+$('zoom').addEventListener('click',e=>{if(Date.now()-zSwipe<400)return;if(e.target.closest('.zn'))return;closeZoom()});
+$('zp').addEventListener('click',()=>stepZoom(-1));$('zn').addEventListener('click',()=>stepZoom(1));
+let zx=null,zy=null;$('zoom').addEventListener('touchstart',e=>{zx=e.touches[0].clientX;zy=e.touches[0].clientY},{passive:true});
+$('zoom').addEventListener('touchend',e=>{if(zy===null)return;const dx=e.changedTouches[0].clientX-zx,dy=e.changedTouches[0].clientY-zy;zx=zy=null;
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){zSwipe=Date.now();stepZoom(dx<0?1:-1)}else if(Math.abs(dy)>60){zSwipe=Date.now();closeZoom()}});
 addEventListener('resize',()=>{if(zId)place(fit(zId))});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(zId)closeZoom();else if($('list').classList.contains('open'))$('lx').click()}});
+addEventListener('keydown',e=>{if(zId&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();stepZoom(e.key==='ArrowRight'?1:-1);return}if(e.key==='Escape'){if(zId)closeZoom();else if($('list').classList.contains('open'))$('lx').click()}});
 
 // ---------- the story page ----------
 const tilt=[-.7,.6,-.35,.8];let n=0;
-const print=(id,big)=>{const i=info(id),[w,h]=manifest[id],a=w/h;return `<figure class="${a<1?'tall':''}" style="--a:${a.toFixed(4)};--t:${big?0:tilt[n++%4]}deg"><button class="print" type="button" data-id="${id}" aria-label="View ${esc(i.title)}"><img loading="lazy" decoding="async" width="${w}" height="${h}" src="${thumb(id)}" srcset="${thumb(id)} ${Math.round(w*600/Math.max(w,h))}w, ${full(id)} ${w}w" sizes="(max-width:640px) 90vw, ${big?900:520}px" alt="${esc(i.title)}">${i.title==='Untitled'?'':`<figcaption>${esc(i.title)}</figcaption>`}</button></figure>`};
+const print=(id,big)=>{const i=info(id),[w,h]=manifest[id],a=w/h;return `<figure class="${a<1?'tall':''}" style="--a:${a.toFixed(4)};--t:${big?0:tilt[n++%4]}deg"><button class="print" type="button" data-id="${id}" aria-label="View ${esc(i.title)}"><img loading="lazy" decoding="async" width="${w}" height="${h}" src="${thumb(id)}" srcset="${thumb(id)} ${Math.round(w*600/Math.max(w,h))}w, photos/mid/${id}.jpg ${Math.round(w*1200/Math.max(w,h))}w, ${full(id)} ${w}w" sizes="(max-width:640px) 90vw, ${big?900:520}px" alt="${esc(i.title)}">${i.title==='Untitled'?'':`<figcaption>${esc(i.title)}</figcaption>`}</button></figure>`};
 const row=(ids,big)=>{const as=ids.map(id=>manifest[id][0]/manifest[id][1]),sum=as.reduce((x,y)=>x+y,0);const max=big?940:Math.min(940,Math.round(sum*(ids.length>1?460:as[0]<1?600:540)));return `<div class="row" style="--max:${max}px">${ids.map(id=>print(id,big)).join('')}</div>`};
 const clip=([f,t])=>`<div class="row" style="--max:900px"><figure style="--a:1.7778;--t:0deg"><div class="print"><video muted loop playsinline preload="none" poster="photos/video/${f}.jpg" src="photos/video/${f}.mp4" aria-label="${esc(t)}"></video><figcaption>${esc(t)}</figcaption></div></figure></div>`;
 const thread='<svg class="thread" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 4C52 28 8 46 30 66S36 94 30 106" fill="none" stroke="#c9442f" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/></svg>';
