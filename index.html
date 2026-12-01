@@ -55,6 +55,8 @@ figcaption{display:block;padding-top:6px;font:700 24px/1.1 'Caveat',cursive;text
 #last{padding-bottom:150px}
 #last .row{--t:0deg}
 .end{text-align:center;margin-top:20px}
+.end #visits:empty{display:none}
+.end #visits{color:var(--soft);font-size:17px}
 .end a{display:inline-block;margin:12px 8px 0;padding:8px 22px;text-decoration:none}
 
 .pill{background:rgba(251,246,234,.94);border:1.5px solid var(--ink);border-radius:14px 18px 12px 16px}
@@ -183,7 +185,7 @@ const print=(id,big)=>{const i=info(id),[w,h]=manifest[id],a=w/h;return `<figure
 const row=(ids,big)=>{const as=ids.map(id=>manifest[id][0]/manifest[id][1]),sum=as.reduce((x,y)=>x+y,0);const max=big?940:Math.min(940,Math.round(sum*(ids.length>1?460:as[0]<1?600:540)));return `<div class="row" style="--max:${max}px">${ids.map(id=>print(id,big)).join('')}</div>`};
 const clip=([f,t])=>`<div class="row" style="--max:900px"><figure style="--a:1.7778;--t:0deg"><div class="print"><video muted loop playsinline preload="none" poster="photos/video/${f}.jpg" src="photos/video/${f}.mp4" aria-label="${esc(t)}"></video><figcaption>${esc(t)}</figcaption></div></figure></div>`;
 const thread='<svg class="thread" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 4C52 28 8 46 30 66S36 94 30 106" fill="none" stroke="#c9442f" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/></svg>';
-const chapter=(c,id,last)=>`<section class="chapter stop" id="${id}" data-name="${esc(c.name)}"><header><p class="k">${esc(c.date)}</p><h2>${esc(c.title)}</h2><span class="under"></span><p>${esc(c.line)}</p></header>${c.rows.map(r=>row(r,last)).join('')}${(c.videos||[]).map(clip).join('')}${last?'<div class="end"><p>Thanks for looking. Terima kasih!</p><a class="pill" href="#entry">Back to the start</a><a class="pill" href="https://azakwanzul.github.io/adamzakwanportfolio/">My portfolio</a></div>':''}</section>`;
+const chapter=(c,id,last)=>`<section class="chapter stop" id="${id}" data-name="${esc(c.name)}"><header><p class="k">${esc(c.date)}</p><h2>${esc(c.title)}</h2><span class="under"></span><p>${esc(c.line)}</p></header>${c.rows.map(r=>row(r,last)).join('')}${(c.videos||[]).map(clip).join('')}${last?'<div class="end"><p>Thanks for looking. Terima kasih!</p><p id="visits"></p><a class="pill" href="#entry">Back to the start</a><a class="pill" href="https://azakwanzul.github.io/adamzakwanportfolio/">My portfolio</a></div>':''}</section>`;
 $('story').innerHTML=STORY.map((c,i)=>chapter(c,'c'+i)+thread).join('')+chapter(LAST,'last',true);
 $('story').addEventListener('click',e=>{const b=e.target.closest('button.print');if(b)openZoom(b.dataset.id,b.querySelector('img').getBoundingClientRect())});
 // videos play silently while on screen; tap to pause or resume
@@ -192,6 +194,12 @@ const sync=()=>vids.forEach(v=>{if(seen.has(v)&&!held.has(v)&&!$('list').classLi
 const watch=new IntersectionObserver(es=>{es.forEach(e=>e.intersectionRatio>=.5?seen.add(e.target):seen.delete(e.target));sync()},{threshold:[0,.5]});
 vids.forEach(v=>{v.muted=true;if(reduce){v.controls=true;return}watch.observe(v);v.addEventListener('click',()=>{held.has(v)?held.delete(v):held.add(v);sync()})});
 $('listBtn').addEventListener('click',sync);$('lx').addEventListener('click',sync);
+// visitor counter (GoatCounter), live site only so local previews are not counted
+if(location.hostname==='azakwanzul.github.io'){
+ const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://azakwanzul.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g);
+ // the number shows once "Allow adding visitor counts on your website" is on in GoatCounter settings
+ fetch(`https://azakwanzul.goatcounter.com/counter/${encodeURIComponent(location.pathname)}.json`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)$('visits').textContent=`Visitors so far: ${j.count}`}).catch(()=>{});
+}
 const halls=[...document.querySelectorAll('.stop')];
 $('dots').innerHTML=halls.map(h=>`<button type="button" aria-label="${esc(h.dataset.name)}"></button>`).join('');
 const dots=[...$('dots').children];
