@@ -198,7 +198,9 @@ $('listBtn').addEventListener('click',sync);$('lx').addEventListener('click',syn
 if(location.hostname==='azakwanzul.github.io'){
  const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://azakwanzul.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g);
  // the number shows once "Allow adding visitor counts on your website" is on in GoatCounter settings
- fetch(`https://azakwanzul.goatcounter.com/counter/${encodeURIComponent(location.pathname)}.json`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)$('visits').textContent=`Visitors so far: ${j.count}`}).catch(()=>{});
+  // visits are still recorded; set SHOW_VISITS to true to display the count at the end of the page
+ const SHOW_VISITS=false;
+ if(SHOW_VISITS)fetch(`https://azakwanzul.goatcounter.com/counter/${encodeURIComponent(location.pathname)}.json`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)$('visits').textContent=`Visitors so far: ${j.count}`}).catch(()=>{});
 }
 const halls=[...document.querySelectorAll('.stop')];
 $('dots').innerHTML=halls.map(h=>`<button type="button" aria-label="${esc(h.dataset.name)}"></button>`).join('');
